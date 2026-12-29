@@ -36,6 +36,7 @@
     <PackageProjectUrl>https://github.com/hendrikmennen/csharp-language-server-protocol</PackageProjectUrl>
     <RepositoryUrl>https://github.com/hendrikmennen/csharp-language-server-protocol</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
+    <PackageReleaseNotes>https://github.com/hendrikmennen/csharp-language-server-protocol/releases</PackageReleaseNotes>
     <PackageTags>$(PackageTags);oneware;fork;net10</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Description Condition="'$(PackageDescription)' != ''">$(PackageDescription) — OneWare maintained fork of OmniSharp.Extensions, targeting .NET 10 with full LSP 3.17/3.18 support and repository-owned MIT request dispatch. Assembly names are unchanged; recompile consumers when upgrading to 1.0.2.</Description>
