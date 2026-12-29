@@ -5,6 +5,7 @@
         <AssemblyName>OmniSharp.Extensions.JsonRpc.Generators</AssemblyName>
         <RootNamespace>OmniSharp.Extensions.JsonRpc.Generators</RootNamespace>
         <NoPackageAnalysis>true</NoPackageAnalysis>
+        <PackageDescription>Source generators for JsonRpc handlers and their registration methods</PackageDescription>
 
         <!--        <IncludeBuildOutput>false</IncludeBuildOutput>-->
         <!--        <NoPackageAnalysis>true</NoPackageAnalysis>-->
