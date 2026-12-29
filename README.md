@@ -29,7 +29,7 @@ Target frameworks: `netstandard2.0`, `netstandard2.1`, `net8.0`, `net10.0`.
 
 Push a `v*` tag (or run the `release` workflow manually) and
 [.github/workflows/release.yml](.github/workflows/release.yml) builds, tests, packs and pushes to
-nuget.org. It requires a `NUGET_API_SECRET` repository secret.
+nuget.org with trusted publishing, so no API key secret is needed.
 
 ```bash
 git tag v1.0.0 && git push origin v1.0.0

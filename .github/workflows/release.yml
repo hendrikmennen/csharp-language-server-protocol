@@ -12,7 +12,7 @@ name: release
 # Assembly names and namespaces are intentionally NOT renamed, so consuming projects
 # only need to swap the PackageReference id.
 #
-# Required repository secret: NUGET_API_SECRET (an api.nuget.org key scoped to OneWare.*)
+# Uses trusted publishing: nuget.org has a policy for this repository and release.yml, so no API key is stored.
 
 on:
   push:
@@ -126,6 +126,9 @@ jobs:
   publish:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # creates the GitHub release
+      id-token: write # needed for trusted publishing
     # Tag pushes always publish; manual runs only when explicitly asked to.
     if: startsWith(github.ref, 'refs/tags/v') || inputs.publish
     steps:
@@ -140,18 +143,22 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      # Trusted publishing: exchanges the GitHub token for a NuGet key that is valid for one hour.
+      # The policy is configured on nuget.org for this repository and the name of this file.
+      - name: NuGet login
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: hendrikm
+
       - name: 🚀 Push to nuget.org
         env:
-          NUGET_API_SECRET: ${{ secrets.NUGET_API_SECRET }}
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
         run: |
           set -euo pipefail
-          if [ -z "${NUGET_API_SECRET:-}" ]; then
-            echo "::error::The NUGET_API_SECRET secret is not configured"
-            exit 1
-          fi
           dotnet nuget push "artifacts/nuget/*.nupkg" \
             --source https://api.nuget.org/v3/index.json \
-            --api-key "$NUGET_API_SECRET" \
+            --api-key "$NUGET_API_KEY" \
             --skip-duplicate
 
       - name: 📝 Create GitHub release
