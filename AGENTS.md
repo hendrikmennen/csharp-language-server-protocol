@@ -184,7 +184,7 @@ git tag -a v1.2.3 -m "..." && git push origin v1.2.3
 - Tag pushes publish to nuget.org automatically and create a GitHub release.
 - `workflow_dispatch` allows a dry run — supply `version` and leave `publish` unchecked.
 - The version flows in as `-p:OneWarePackageVersion=<v>`; without it, the normal GitVersion path applies.
-- Requires the `NUGET_API_SECRET` repository secret. It is already configured.
+- Uses nuget.org trusted publishing (policy for this repository and `release.yml`), so no API key secret is needed.
 - **Confirm the version with the user before tagging.** Tags trigger an irreversible publish;
   a package version can never be re-uploaded to nuget.org.
 
